@@ -1,0 +1,30 @@
+.header {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 50px;
+    background-color: #dddddd;
+
+    @media (width <= 768px) {
+        flex-direction: column;
+        padding: 15px 20px;
+        gap: 15px;
+    }
+}
+
+.navigation .list {
+    display: flex;
+    gap: 24px;
+}
+
+.navigation .list .item {
+    font-size: 16px;
+    color: #333333;
+}
+
+.logo {
+    font-size: 40px;
+    font-weight: 900;
+}
