@@ -1,11 +1,11 @@
-# 🎨 Projet SASS & Vite – Intégration Web
+# Projet SASS & Vite : Intégration Web
 
 Ce projet a été réalisé durant ma 2ᵉ année à l’**IIM Digital School**, dans le cadre du parcours **Coding & Digital Innovation**.  
 L’objectif : intégrer une maquette Figma en utilisant **SASS (SCSS)** et un environnement moderne avec **Vite**.
 
 ---
 
-## 🧠 Objectifs du projet
+##  Objectifs du projet
 
 - Utiliser **SASS/SCSS** :
   - variables
