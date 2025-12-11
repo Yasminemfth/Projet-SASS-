@@ -1,3 +1,3 @@
-import "./styles/page.css";
-import "./styles/header.css";
+import "./styles/page.scss";
+import "./styles/header.scss";
 import "destyle.css";

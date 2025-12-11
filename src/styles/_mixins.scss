@@ -1,7 +1,110 @@
-/* Ajouter des variable SCSS de couleurs, tailles d'espacements etc ... */
+/*  VARIABLES globales  */
+$primary-color: #FF5600;
+$secondary-color: #FAE6CE;
+$third-color:#FE75B9;
+$text-color : #B46027;
+$white: #fff;
+$font-title: 'Baloo Bhai 2', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+$font-body: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
-/* Créer 3 mixins de style de titre */
+/*MIXIN Bouton*/
+@mixin btn(
+  $bg,
+  $text,
+  $border: $bg,
+  $font: $font-title,
+  $px: 20px, /* padding horizontal  */
+  $py: 8px, /*vertical*/
+  $fs: 18px,   /*taille texte [font-size]*/
+  $tt: lowercase,  /* transformation du texte */
+  $radius: 999px,
+  $use-shadow: true
+)
+ {
+  display: inline-block;
+  font-family: $font; 
+  font-weight: 800; 
+  color: $text; 
+  background-color: $bg;
+  border: 3px solid 
+  $border; border-radius: $radius; 
+  padding: $py $px;
+  font-size: $fs; 
+  line-height: 1; 
+  text-transform: $tt; 
+  text-align: center; cursor: pointer;
+  transition: all .2s ease;
+  @if $use-shadow { box-shadow: 0 2px 4px rgba(0,0,0,.1); }
+  &:hover { background-color: rgb(219, 156, 217); }
+}
 
-/* Créer 3 mixins de style de texte courant */
+/*MIXIN grid*/
+@mixin grid($cols, $gap: 16px) {
+  display: grid;
+  grid-template-columns: $cols; /* nombre et taille des colonnes */
+  gap: $gap;   /* espace entre les elemts */
+  justify-items: center;
+  align-items: center;
+}
 
-/* Créer une mixin de media query */
+/*MIXIN mise en page 1seul col pour responsive mobile*/
+@mixin stack-1col($gap: 16px, $padding: 16px) {
+  grid-template-columns: 1fr;
+  justify-items: center;
+  text-align: center;
+  gap: $gap;
+  padding: $padding;
+
+  > * {
+    grid-column: 1 / -1; 
+  }
+}
+/*MIXIN title*/
+@mixin title-clamp($min: 18px, $vw: 5vw, $max: 40px, $color: $primary-color, $fw: 800) {
+  font-family: $font-title; 
+  font-weight: $fw; 
+  color: $color;
+  font-size: clamp($min, $vw, $max); /*taille qui s'adapte a l'ecran*/
+  line-height: 1.1;
+}
+
+/*MIXIN flex center*/
+@mixin flex-center($direction: row, $gap: 0, $justify: center, $align: center) { /*centre horiztontalement et verticalement*/
+  display: flex;
+  flex-direction: $direction;
+  justify-content: $justify;
+  align-items: $align;
+  gap: $gap;
+}
+
+/* MIXIN block fleurs */
+@mixin fleur-block($img-width: 80%) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  img {
+    width: $img-width;
+    height: auto;
+    display: block;
+  }
+}
+
+/* MIXIN txte fleuR */
+@mixin fleur-text-style(
+  $font-family: $font-body,
+  $color: $white,
+) {
+  font-family: $font-family;
+  color: $color;
+  font-size: 25px;
+  font-weight: 800;
+  text-align: center;
+  margin-top: 10px;
+  padding-bottom: 2%;
+  line-height: 1.2;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}

@@ -1,0 +1,412 @@
+@use './_mixins' as *;
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Baloo+Bhai+2:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+
+.premiere-partie {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* 2 cols */
+  min-height: 60vh;
+  position: relative;
+  overflow: visible; /* permet image de dépasser */
+  isolation: isolate;
+  align-items: stretch;
+
+/*card general qui gere le contenu de card1 et card2*/
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: transparent;
+    z-index: 0;
+    min-height: 100%;
+
+    /*  Card 1 avec fond beige et image  */
+    &.card1 {
+      background-color: #fae6ce;
+      padding: 50px;
+      z-index: 1;
+
+      .image {
+        position: absolute;
+        right: -6vw; /* passe dessus card 2 */
+      
+        width: clamp(240px, 35vw, 520px); /*règle la taille entre 240px et 520px selon la taille de l’écran */
+        z-index: 3;
+        pointer-events: none;
+
+        img {
+          display: block;
+          width: 100%;
+          height: auto;
+        }
+      }
+    }
+
+    /* Card2 avec fond orange et texte */
+    &.card2 {
+      background-color: #fa982d;
+      padding: 50px;
+      z-index: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      .content {
+        padding-top: 50px;
+        text-align: center;
+        justify-content: center;
+        padding-left: 10%;
+        padding-right: 10%;
+
+        .title {
+          font-family: $font-title ;
+          color: rgb(255, 255, 255);
+          font-weight: 700;
+          font-size: 25px;
+        }
+
+        .textePresentation {
+          color: #ffff;
+          font-size: 20px;
+          font-family: $font-body;
+          line-height: 1.7;
+        }
+
+        .sparkle {/*bouton sparkle*/
+          @include btn(#FCAEE2, $primary-color, #FF5601);
+      }}
+    }
+  }
+
+/*responsive*/
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;/*met tout en une colonne*/
+    min-height: auto;
+
+    .card {
+      &.card1 {
+        padding: 32px 20px;
+
+        .image {
+          position: relative;
+          right: 0;
+          bottom: 0;
+          width: min(88vw, 520px);
+          margin: 16px auto 0;
+          z-index: 2;
+        }
+      }
+
+      &.card2 {
+        padding: 40px 24px;
+      }
+    }
+  }
+}
+
+/*partie bandeau rose*/
+.bandeau_rose{
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  padding: 50px;               
+  background-color: $third-color;
+
+  .text-rose{
+    @include flex-center(row, 45px);
+    flex-wrap: wrap;
+    text-align: center;
+    font-family: $font-title;
+    font-weight: 800;
+    color: #fff;
+    font-size: 120%;
+    line-height: 1.2;
+    word-spacing: 5px;
+  }
+
+  /* responsive */
+  @media (max-width: 768px){
+    padding: 32px 20px;
+
+    .text-rose{
+      gap: 14px;
+      font-size: clamp(14px, 4vw, 18px);
+      word-spacing: 2px;
+    }
+  }
+}
+
+.deuxieme_partie{
+  @include grid(2fr 1fr 1fr 1fr, 15px);
+  background-color: #FF5601;
+
+  .image1 {
+    grid-column: 1;
+    width: 90%;
+    img { width: 80%; height: auto; display: block; }
+  }
+
+  .fleur1 { grid-column: 2; width: 100%; @include fleur-block; }
+  .fleur2 { grid-column: 3; width: 100%; @include fleur-block; }
+  .fleur3 { grid-column: 4; width: 100%; @include fleur-block; }
+  .fleur-text-coaching,
+  .fleur-text-group,
+  .fleur-text-pack {
+  @include fleur-text-style; 
+}
+    .LetsGo{
+      @include btn(#FCAEE2, #ffffff, #ffffff);
+    }
+
+  @media (max-width: 728px) {
+    @include stack-1col(12px, 16px);
+    text-align: center;
+    justify-items: center;
+
+    .image1,
+    .fleur1, .fleur2, .fleur3,
+    .fleur-text-coaching, .fleur-text-group, .fleur-text-pack,
+    .LetsGo {
+      grid-column: 1 / -1 ; /*prend tte la largeur de la grille*/
+      width: 80%;
+      max-width: 560px;
+    }
+
+    .image1 img { width: 100%; }
+
+    /* fleurs plus petites */
+    .fleur1, .fleur2, .fleur3 {
+      max-width: 320px;
+    }
+
+    /* textes plus petits */
+    .fleur-text-coaching,
+    .fleur-text-group,
+    .fleur-text-pack {
+      font-size: clamp(12px, 3.4vw, 15px);
+      line-height: 1.35;
+      max-width: 40ch;
+    }
+
+    /* boutons responsive */
+    .LetsGo {
+      max-width: 220px;
+      margin-inline: auto;
+      font-size: 14px;
+}}
+}
+
+/*3eme partie avec 3col*/
+.troisieme-partie {
+  @include grid(1fr 1fr 1fr, 10px);
+  background-color: $secondary-color;
+  padding: 20px 40px;
+
+  .blog {
+    grid-column: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; 
+    text-align: left;
+    justify-content: center;
+    max-width: 480px;
+    font-family: $font-body;
+
+    .Blog_titre {
+      @include title-clamp(15px, 5vw, 40px, $primary-color, 800);
+      margin-bottom: 12px;
+    }
+
+    .text-blog {
+      color: $text-color;
+      font-family: $font-body;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.7;
+      margin-bottom: 10px;
+      opacity: 0.9;
+    }
+
+    .Bloggie {
+      @include btn(#F6ADD1, $primary-color, #FF5601);
+      margin-top: 6px;
+    }
+  }
+
+  .imagehappy {
+    grid-column: 2;
+    @include flex-center(column, 8px);
+    margin-left: 80px;
+    justify-self: end;
+    align-self: start;
+
+
+    img {
+      display: block;
+      height: auto;
+      width: 150%;
+      max-width: 400px;
+    }
+  } 
+
+  /* conteneur du TextFindYour et Spark */
+  .textFindSpark {
+    grid-column: 3;                 
+    @include flex-center(column, 6px);
+    align-items: flex-start;    
+    justify-self: end;              
+    align-self: start;              
+    margin-top: 30px;              
+    margin-right: 40px;           
+
+    .TextFindYour {
+      @include title-clamp(28px, 3.6vw, 44px, $primary-color, 900);
+      line-height: 1.05;
+          
+    }
+
+    .TextSpark {
+      font-family: 'Pacifico', cursive;
+      font-style: italic;
+      font-size: clamp(28px, 3.6vw, 44px);
+      line-height: 1.05;
+      color: #E874B3;               
+      letter-spacing: .5px;
+      margin-top: 2px;
+    }
+  } 
+
+  /*responsive : j'ai bien galere pour celui la :( */
+  @media (max-width: 728px) {
+     @include stack-1col(16px, 16px);
+    text-align: center;
+    justify-items: center;
+
+    .blog,
+    .imagehappy,
+    .textFindSpark {
+      grid-column: 1 / -1;
+      width: 100%;
+      max-width: 560px;
+      margin: 0;
+      justify-self: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .imagehappy { margin-left: 0; }
+    .imagehappy img { width: 100%; max-width: 320px; }
+
+    .Blog_titre { font-size: clamp(18px, 5vw, 28px); }
+    .text-blog  { font-size: clamp(13px, 3.6vw, 15px); line-height: 1.6; }
+    .Bloggie    { max-width: 220px; font-size: 14px; }
+
+    .TextFindYour,
+    .TextSpark { font-size: clamp(20px, 5vw, 32px); }
+  }
+} 
+
+/*4eme partie -> footer avec les réseaux etc*/
+.quatrieme-partie{
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+
+/*card qui contient la partie reseau sociaux*/
+  .cardsocials{
+    grid-column: 1;
+    @include flex-center(column, 18px);
+    background: url("image/cadre.png") center/contain no-repeat;/*j'ai mis le cadre en fond*/
+    min-height: 394px;
+    padding: clamp(24px, 7vw, 120px); 
+    position: relative;
+
+    /*puis titre ,social et texte au centre du cadre*/
+    .titlesocial{
+      @include title-clamp(18px, 5vw, 25px, $primary-color, 800);
+    }  
+
+    .logos{
+       @include flex-center(row, 25px);
+    }
+
+      /* Taille logos */
+      .logos img{
+        width: 50px;     
+        height: 50px;    
+        object-fit: contain;
+      }
+
+    .texteUndersocial{
+      text-align: center;
+      align-items: center;
+      justify-content: center;
+      font-family: $font-body;
+      font-weight: 600;
+      color: $text-color;
+    }
+
+
+  }
+/*dernier card*/
+  .cardJoinSpark{
+    @include flex-center(column, 18px);
+    background-color: $third-color;
+    padding: clamp(28px, 6vw, 64px);
+    text-align: center;
+    grid-column: 2;
+
+    .titleJoin{
+      @include title-clamp(22px, 3.6vw, 30px, $white, 900);
+    }
+    
+    .TextJoin{
+      max-width: 700px;
+      text-align: center;
+      align-items: center;
+      justify-content: center;
+      font-family: $font-body;
+      font-weight: 600;
+      color: white;
+    }
+    .boutonSparkle2 {
+            @include btn(#FCAEE2, #ffffff, #ffffff);
+        }
+    
+  }
+    @media (max-width: 728px) {
+      @include stack-1col(0, 0);
+      justify-items: stretch; /* étire sur toute la largeur */
+
+      .cardsocials,
+      .cardJoinSpark {
+        grid-column: 1 / -1;
+        width: 100vw; /* pleine largeur écran */
+        max-width: none;
+        margin: 0;
+      }
+
+      .cardsocials {
+        background-size: cover;
+        background-position: center;
+        padding: 48px 20px;
+      }
+
+      .cardJoinSpark {
+        padding: 48px 24px;
+      }
+
+      .titlesocial,
+      .titleJoin {
+        font-size: clamp(20px, 6vw, 26px);
+      }
+
+      .TextJoin,
+      .texteUndersocial {
+        font-size: clamp(14px, 4vw, 16px);
+        max-width: 90%;
+        margin-inline: auto;
+      }
+    }
+}

@@ -1,0 +1,79 @@
+@use './mixins' as *;   
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lobster&display=swap');
+
+/*header*/
+.header {
+  width: 100%;
+  padding: 30px 50px;
+  background-color: #FF5600;
+
+  @include flex-center(row, 0, space-between, center);
+  position: relative;
+
+  @media (max-width: 768px) {
+    @include flex-center(column, 12px, center, center);
+    padding: 15px 20px;
+  }
+
+/*contenu centré et bien*/
+.nav {
+    @include flex-center(row, 80px, center, center);
+
+  /*les liens*/
+    .liens {
+      font-family: Poppins;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 25px;
+
+      &:hover {
+        opacity: 0.8;
+        color: pink;
+      }
+    }
+        @media (max-width: 768px) {
+        justify-content: center;
+          flex-wrap: wrap;
+          font-size: 5px;
+        }
+  }
+
+  
+.logo {
+    position: absolute;        
+    left: 50%;                
+    transform: translateX(-50%); 
+    @include flex-center(column, 2px, center, center);
+    line-height: 1;
+    line-height: 1;
+    justify-content: center;
+    text-align: center;
+
+    @media (max-width: 768px) {
+      position: static;
+      transform: none;
+      order: -1;            /*  le logo en haut en telephone */
+      margin-bottom: 8px;
+    }
+/*j'ai separe les 2 textes du logo en 2 classe différente car ils avaient qlques propriété différentes comme la police et le font weight*/
+    .logo1 {
+      font-family: $font-title;
+      font-size: 40px;
+      font-weight: 900;
+      color: #fff;
+
+      @media (max-width: 768px) { font-size: 28px; }
+    }
+
+    .logo2 {
+      font-family: 'Lobster', cursive;   
+      font-size: 40px;
+      font-weight: 400;                  
+      color: #fff;
+
+      @media (max-width: 768px) { font-size: 28px; }
+    }
+  }
+}
