@@ -1,13 +1,13 @@
-# Projet SASS & Vite : Intégration Web
+# Projet SCSS & Vite : Intégration Web
 
 Ce projet a été réalisé durant ma 2ᵉ année à l’**IIM Digital School**, dans le cadre du parcours **Coding & Digital Innovation**.  
-L’objectif : intégrer une maquette Figma en utilisant **SASS (SCSS)** et un environnement moderne avec **Vite**.
+L’objectif : intégrer une maquette Figma en utilisant **SCSS** et un environnement moderne avec **Vite**.
 
 ---
 
 ##  Objectifs du projet
 
-- Utiliser **SASS/SCSS** :
+- Utiliser **SCSS** :
   - variables
   - mixins
   - nesting (imbrication de sélecteurs)
@@ -24,9 +24,9 @@ L’objectif : intégrer une maquette Figma en utilisant **SASS (SCSS)** et un e
 Avant de démarrer, il vous faut :
 
 - [Node.js](https://nodejs.org/) installé sur votre machine (inclut **npm**)
-- Notions de base en **SASS/SCSS**
+- Notions de base en **SCSS**
 
-> 💡 Vite et Sass sont installés automatiquement avec `npm install` grâce au fichier `package.json`.
+> 💡 Vite et SCSS sont installés automatiquement avec `npm install` grâce au fichier `package.json`.
 
 ---
 
@@ -35,7 +35,7 @@ Avant de démarrer, il vous faut :
 1. **Cloner le repository**
 
 ```bash
-git clone https://github.com/Yasminemfth/Projet-SASS-.git
-cd Projet-SASS-
+git clone https://github.com/Yasminemfth/Projet-SCSS-.git
+cd Projet-SCSS-
 npm install
 npm run dev
